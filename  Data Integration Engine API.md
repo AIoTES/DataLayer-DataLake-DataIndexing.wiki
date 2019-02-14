@@ -10,7 +10,7 @@ The following table summarizes the web information needed to access the supporte
 | Base URL     | /dataIntegrationEngine     |
 | Method     | POST     |
 | Headers      | Content-Type: application/json     |
-| Sub-services |  /getSchema (UPV) 	<br /> /query (UPV) <br /> /createIndex <br /> /updateIndex <br /> /deleteIndex <br/> /getAllIndex </br> /getIndex{id}|
+| Sub-services |  /getSchema (UPV) 	<br /> /query (UPV) <br /> /createIndex <br /> /updateIndex <br /> /deleteIndex <br/> /getAllIndex <br/> /getIndex{id}|
 
 Each supported sub-service is described in detail below
 
