@@ -10,7 +10,7 @@ The following table summarizes the web information needed to access the supporte
 | Base URL     | /dataIntegrationEngine     |
 | Method     | POST     |
 | Headers      | Content-Type: application/json     |
-| Sub-services |  /getSchema 	<br /> /query <br /> /createIndex <br /> /updateIndex <br /> /deleteIndex <br/> /getAllIndex <br/> /getIndex{id}|
+| Sub-services |  /getSchema 	<br /> /query <br /> /querytranslation <br /> /createIndex <br /> /updateIndex <br /> /deleteIndex <br/> /getAllIndex <br/> /getIndex{id}|
 
 Each supported sub-service is described in detail below
 
@@ -51,7 +51,7 @@ Each supported sub-service is described in detail below
                                     <td>JSON example</td>
                                     <td><pre><code>
 {
-  "entity": "env_sensors"
+  "entity": "Observation"
 }
 
 
@@ -85,37 +85,58 @@ Each supported sub-service is described in detail below
                                 <tr>
                                     <td>JSON example</td>
                                     <td><pre><code>
-{ 
-    "env_sensors": { 
-        "type": "object", 
-        "properties": { 
-            "timestamp": { 
-                "type": "string", 
-                "description": "The measurement's timestamp." 
-            }, 
-            "dsID": {
-                "type": "string", 
-                "description": "The ID of the DS for which the measurement was taken." 
-            }, 
-            "unitID": { 
-                "type": "string", 
-                "description": "The ID of the deployment unit in which the measurement was taken." 
-            }, 
-            "temperature": { 
-                "type": "number", 
-                "description": "The measured temperature." 
-            }, 
-            "humidity": { 
-                "type": "number", 
-                "description": "The measurement humidity." 
-            }, 
-            "luminosity": { 
-                "type": "number", 
-                "description": "The measurement luminosity." 
-            } 
-        } 
-    } 
+{
+    "Observation": {
+        "type": "object",
+        "properties": {
+            "senderPlatform": {
+                "type": "string",
+                "description": "Id of the sender IoT platform"
+            },
+            "conversationId": {
+                "type": "string",
+                "description": "Id of the subscription"
+            },
+            "hasResult": {
+                "type": "string",
+                "description": "Result"
+            },
+            "featureOfInterest": {
+                "type": "string",
+                "description": "Feature of interest"
+            },
+            "observedProperty": {
+                "type": "string",
+                "description": "Type of measurement"
+            },
+            "phenomenonTime": {
+                "type": "string",
+                "description": "Timestamp"
+            },
+            "resultTime": {
+                "type": "string",
+                "description": "Date and time of the measurement"
+            },
+            "madeBysensor": {
+                "type": "string",
+                "description": "Id of the sensor"
+            },
+            "hasLocation": {
+                "type": "string",
+                "description": "Id of the location"
+            },
+            "ioTDeviceId": {
+                "type": "string",
+                "description": "Id of the device that hosts the sensor"
+            },
+            "featuresOfInterest": {
+                "type": "string",
+                "description": "Features of interest"
+            }
+        }
+    }
 }
+
                                     </code></pre></td>
                                 </tr>
                             </tbody>
@@ -138,7 +159,7 @@ Each supported sub-service is described in detail below
 </thead>
 <tbody>
     <tr>
-        <td>Submits a query to the ACTIVAGE data model and retrieves the results.</td>
+        <td>Submits a query to the Data Lake and retrieves the results.</td>
     </tr>
 
     <tr>
@@ -152,23 +173,64 @@ Each supported sub-service is described in detail below
                                 <tr>
                                     <td>JSON schema</td>
                                     <td><pre> <code>
-{ 
-    "type": "object", 
-    "properties": { 
-        "query": { 
-            "type": "string", 
-            "description": "The query to submit." 
-        } 
-    } 
+{
+  "type": "object",
+  "properties": {
+	"deviceID": {
+		"type": "array",
+		"description": "Device types of interest",
+		"items": {
+			"type": "string",
+			"description": "A device type"
+		}
+	},
+	"deviceType": {
+		"type": "array",
+		"description": "Device identifiers of interest",
+		"items": {
+			"type": "string",
+			"description": "The unique identifier of a device"
+		}
+	},
+	"startDate": {
+		"type": "string",
+		"description": "Start date"
+	},
+	"endDate": {
+		"type": "string",
+		"description": "End date"
+	},
+	"platform": {
+		"type": "array",
+		"description": "Platforms of interest",
+		"items": {
+			"type": "string",
+			"description": "The unique identifier of a platform's historical data web service"
+		}
+	},
+	"ds": {
+		"type": "array",
+		"description": "DSs of interest",
+		"items": {
+			"type": "string",
+			"description": "The unique identifier of a DS historical data web service"
+		}
+	}
+  }
 }
+
                                     </code></pre></td>
                                 </tr>
                                 <tr>
                                     <td>JSON example</td>
                                     <td><pre><code>
-{ 
-    "query": "select temperature, humidity from env_sensors where date > '2018-05-23' and ds = 'DS_GRC'" 
+{
+    "deviceType": ["motionSensor"],
+    "startDate": "2018-02-01T00:00:00.000Z",
+    "endDate": "2018-06-01T00:00:00.000Z",
+    "platform": ["universAAL"]
 }
+
 
                                         </code></pre></td>
                                 </tr>
@@ -209,25 +271,127 @@ Each supported sub-service is described in detail below
                                     <td>JSON example</td>
                                     <td><pre><code>
 {
-    "records": [ 
-        { 
-            "temperature": 27.5, 
-            "humidity": 0.78 
-        }, { 
-            "temperature": 28.3, 
-            "humidity": 0.77 
-        }, { 
-            "temperature": 28.5, 
-            "humidity": 0.79 
-        }, { 
-            "temperature": 28.2, 
-            "humidity": 0.78 
-        }, { 
-            "temperature": 27.2, 
-            "humidity": 0.77 
-        } 
-    ] 
+    "records": [
+        {
+            "@graph": [
+                {
+                    "@graph": [
+                        {
+                            "@id": "msg:meta/42b89c38-75ff-4cfe-bc9a-2d9b3fc6589e",
+                            "msg:SenderPlatformId": {
+                                "@id": "InterIoT:platforms/uaal-greece"
+                            },
+                            "msg:conversationID": "conv495bc434-bf3f-4781-aef6-c11a6c2ccabf",
+                            "msg:dateTimeStamp": "2019-04-03T16:04:20.215+02:00",
+                            "msg:messageID": "msgc0dcc385-fa55-4e6e-b5c0-04d0f9d157ae",
+                            "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+                                {
+                                    "@id": "msg:meta"
+                                },
+                                {
+                                    "@id": "msg:Observation"
+                                }
+                            ]
+                        }
+                    ],
+                    "@id": "msg:metadata"
+                },
+                {
+                    "@graph": [
+                        {
+                            "@id": "_:b0",
+                            "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": {
+                                "@id": "http://www.w3.org/2006/time#TimePosition"
+                            },
+                            "http://www.w3.org/2006/time#numericPosition": {
+                                "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+                                "@value": "1533115680000"
+                            }
+                        },
+                        {
+                            "@id": "_:b1",
+                            "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": {
+                                "@id": "http://www.w3.org/2006/time#Instant"
+                            },
+                            "http://www.w3.org/2006/time#inTimePosition": {
+                                "@id": "_:b0"
+                            }
+                        },
+                        {
+                            "@id": "http://ontology.universAAL.org/Context.owl#controller",
+                            "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": {
+                                "@id": "http://ontology.universAAL.org/Context.owl#ContextProviderType"
+                            }
+                        },
+                        {
+                            "@id": "http://ontology.universAAL.org/Device.owl#Detected",
+                            "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+                                {
+                                    "@id": "sosa:Sensor"
+                                },
+                                {
+                                    "@id": "iiot:IoTDevice"
+                                },
+                                {
+                                    "@id": "http://ontology.universAAL.org/Device.owl#MotionValue"
+                                }
+                            ]
+                        },
+                        {
+                            "@id": "http://ontology.universAAL.org/InterIoT.owl#2d5960a0-76d2-47e6-837f-5e2897d51b6c",
+                            "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": {
+                                "@id": "http://ontology.universAAL.org/Device.owl#MotionSensor"
+                            },
+                            "sosa:isHostedBy": {
+                                "@id": "http://ontology.universaal.org/ActivageOntology.owl#ZWaveContextPublisher"
+                            }
+                        },
+                        {
+                            "@id": "http://ontology.universaal.org/ActivageOntology.owl#ZWaveContextPublisher",
+                            "http://ontology.universAAL.org/Context.owl#hasType": {
+                                "@id": "http://ontology.universAAL.org/Context.owl#controller"
+                            },
+                            "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+                                {
+                                    "@id": "sosa:Platform"
+                                },
+                                {
+                                    "@id": "InterIoT:medex#Gauge"
+                                }
+                            ]
+                        },
+                        {
+                            "@id": "urn:org.universAAL.middleware.context.rdf:ContextEvent#_:7f0001013c30a961:eaf",
+                            "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": {
+                                "@id": "sosa:Observation"
+                            },
+                            "sosa:hasResult": {
+                                "@id": "http://ontology.universAAL.org/Device.owl#Detected"
+                            },
+                            "sosa:madeBySensor": {
+                                "@id": "http://ontology.universAAL.org/InterIoT.owl#2d5960a0-76d2-47e6-837f-5e2897d51b6c"
+                            },
+                            "sosa:phenomenonTime": {
+                                "@id": "_:b1"
+                            }
+                        }
+                    ],
+                    "@id": "msg:payload"
+                }
+            ],
+            "@context": {
+                "msg": "http://inter-iot.eu/message/",
+                "iiotex": "http://inter-iot.eu/GOIoTPex#",
+                "geosparql": "http://www.opengis.net/ont/geosparql#",
+                "iiot": "http://inter-iot.eu/GOIoTP#",
+                "InterIoT": "http://inter-iot.eu/",
+                "ssn": "http://www.w3.org/ns/ssn/",
+                "sosa": "http://www.w3.org/ns/sosa/"
+            }
+        }
+  ]
 }
+
                                     </code></pre></td>
                                 </tr>
                             </tbody>
@@ -240,6 +404,138 @@ Each supported sub-service is described in detail below
 </tbody>
 </table>
 
+
+<table>
+<thead>
+    <tr>
+        <th>/querytranslation</th>
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td>Converts a query to the data lake into a series of calls to the historical data webservices.</td>
+    </tr>
+
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Input</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre> <code>
+{
+  "type": "object",
+  "properties": {
+	"deviceID": {
+		"type": "array",
+		"description": "Device types of interest",
+		"items": {
+			"type": "string",
+			"description": "A device type"
+		}
+	},
+	"deviceType": {
+		"type": "array",
+		"description": "Device identifiers of interest",
+		"items": {
+			"type": "string",
+			"description": "The unique identifier of a device"
+		}
+	},
+	"startDate": {
+		"type": "string",
+		"description": "Start date"
+	},
+	"endDate": {
+		"type": "string",
+		"description": "End date"
+	},
+	"platform": {
+		"type": "array",
+		"description": "Platforms of interest",
+		"items": {
+			"type": "string",
+			"description": "The unique identifier of a platform's historical data web service"
+		}
+	},
+	"ds": {
+		"type": "array",
+		"description": "DSs of interest",
+		"items": {
+			"type": "string",
+			"description": "The unique identifier of a DS historical data web service"
+		}
+	}
+  }
+}
+
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{
+    "deviceType": ["motionSensor"],
+    "startDate": "2018-02-01T00:00:00.000Z",
+    "endDate": "2018-06-01T00:00:00.000Z",
+    "platform": ["universAAL", “independent"]
+}
+
+
+                                        </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Output</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre><code>
+{
+  "type": "array",
+  "description": "Calls to the the historical data web services",
+  "items": {
+    	"type": "string",
+    	"description": "URL for calling the web service with the given parameters"
+  }
+}
+
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+
+[  "http://examplewebservice.com/measurements/all?deviceType=motionSensor&startDate=2018-02-01T00%3A00%3A00.000Z&endDate=2018-06-01T00%3A00%3A00.000Z",
+    "http://independentdatastorage.com/independentStorage/select?db=independent&table=motionSensor&query=SELECT%2B*%2BFROM%2B%2522independent%2522%2BWHERE%2Btime%2B%253E%253D%2B%2527Thu%2BFeb%2B01%2B00%253A00%253A00%2BCET%2B2018%2527%2BAND%2Btime%2B%253C%253D%2B%2527Fri%2BJun%2B01%2B00%253A00%253A00%2BCEST%2B2018%2527"
+]
+
+                                    </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+</tbody>
+</table>
 
 <table>
 <thead>
