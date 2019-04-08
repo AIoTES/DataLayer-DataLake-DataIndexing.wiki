@@ -482,7 +482,7 @@ Each supported sub-service is described in detail below
     "deviceType": ["motionSensor"],
     "startDate": "2018-02-01T00:00:00.000Z",
     "endDate": "2018-06-01T00:00:00.000Z",
-    "platform": ["universAAL", “independent"]
+    "platform": ["universAAL", "independent"]
 }
 
 
