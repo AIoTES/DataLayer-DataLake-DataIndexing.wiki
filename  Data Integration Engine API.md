@@ -510,8 +510,17 @@ Each supported sub-service is described in detail below
   "type": "array",
   "description": "Calls to the the historical data web services",
   "items": {
-    	"type": "string",
-    	"description": "URL for calling the web service with the given parameters"
+      "type": "object",
+      "properties": {
+          "url": {
+              "type": "string",
+              "description": "URL for calling the web service with the given parameters"
+          },
+          "headers": {
+              "type": "object",
+              "description": "HTTP headers needed for the web service call"
+          }
+    	
   }
 }
 
@@ -521,8 +530,17 @@ Each supported sub-service is described in detail below
                                     <td>JSON example</td>
                                     <td><pre><code>
 
-[  "http://examplewebservice.com/measurements/all?deviceType=motionSensor&startDate=2018-02-01T00%3A00%3A00.000Z&endDate=2018-06-01T00%3A00%3A00.000Z",
-    "http://independentdatastorage.com/independentStorage/select?db=independent&table=motionSensor&query=SELECT%2B*%2BFROM%2B%2522independent%2522%2BWHERE%2Btime%2B%253E%253D%2B%2527Thu%2BFeb%2B01%2B00%253A00%253A00%2BCET%2B2018%2527%2BAND%2Btime%2B%253C%253D%2B%2527Fri%2BJun%2B01%2B00%253A00%253A00%2BCEST%2B2018%2527"
+[
+	{
+        "url": "http://examplewebservice.com/measurements/all?deviceType=motionSensor&startDate=2018-02-01T00%3A00%3A00.000Z&endDate=2018-06-01T00%3A00%3A00.000Z",
+        "headers": {
+            "Authentication": "Basic QWxhZGRpbjpPcGVuU2VzYW1l"
+        }
+    },
+	{
+        "url": "http://independentdatastorage.com/independentStorage/select?db=independent&table=motionSensor&query=SELECT%2B*%2BFROM%2B%2522independent%2522%2BWHERE%2Btime%2B%253E%253D%2B%2527Thu%2BFeb%2B01%2B00%253A00%253A00%2BCET%2B2018%2527%2BAND%2Btime%2B%253C%253D%2B%2527Fri%2BJun%2B01%2B00%253A00%253A00%2BCEST%2B2018%2527",
+		"headers": {}
+    }
 ]
 
                                     </code></pre></td>
