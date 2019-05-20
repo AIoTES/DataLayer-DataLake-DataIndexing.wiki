@@ -205,7 +205,7 @@ Each supported sub-service is described in detail below
 		"description": "Platforms of interest",
 		"items": {
 			"type": "string",
-			"description": "The unique identifier of a platform's historical data web service"
+			"description": "Platform type"
 		}
 	},
 	"ds": {
@@ -213,7 +213,7 @@ Each supported sub-service is described in detail below
 		"description": "DSs of interest",
 		"items": {
 			"type": "string",
-			"description": "The unique identifier of a DS historical data web service"
+			"description": "DS identifier"
 		}
 	}
   }
@@ -459,7 +459,7 @@ Each supported sub-service is described in detail below
 		"description": "Platforms of interest",
 		"items": {
 			"type": "string",
-			"description": "The unique identifier of a platform's historical data web service"
+			"description": "Platform type"
 		}
 	},
 	"ds": {
@@ -467,7 +467,7 @@ Each supported sub-service is described in detail below
 		"description": "DSs of interest",
 		"items": {
 			"type": "string",
-			"description": "The unique identifier of a DS historical data web service"
+			"description": "DS identifier"
 		}
 	}
   }
@@ -520,7 +520,7 @@ Each supported sub-service is described in detail below
               "type": "object",
               "description": "HTTP headers needed for the web service call"
           }
-    	
+      }
   }
 }
 
