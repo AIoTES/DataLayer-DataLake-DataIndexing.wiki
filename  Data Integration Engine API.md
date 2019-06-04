@@ -41,9 +41,7 @@ Each supported sub-service is described in detail below
     "properties": { 
         "db": { 
             "type": "string", 
-            "description": "The name of a DB in the Independent Data Storage.
-                      Can be empty to return the names of all 
-                      the DBs and tables." 
+            "description": "The name of a DB in the Independent Data Storage. Can be empty to return the names of all the DBs and tables." 
         } 
     } 
 }
