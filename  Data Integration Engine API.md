@@ -22,7 +22,7 @@ Each supported sub-service is described in detail below
 </thead>
 <tbody>
     <tr>
-        <td>Returns the schema of the ACTIVAGE data model, or of selected parts. This is useful for peeking at the schema of specific entities, or the whole data model, in order to know how to write a desired query.</td>
+        <td>Returns the tables names defined in a DB created in the Independent Data Storage. If no DB name is specified, the names of all the Dbs defined in the Independent Data Storage and their corresponding tables are returned.</td>
     </tr>
 
     <tr>
@@ -39,9 +39,11 @@ Each supported sub-service is described in detail below
 { 
     "type": "object", 
     "properties": { 
-        "entity": { 
+        "db": { 
             "type": "string", 
-            "description": "The name of an entity (or expression) whose schema to return. Can be empty to return the full schema." 
+            "description": "The name of a DB in the Independent Data Storage.
+                      Can be empty to return the names of all 
+                      the DBs and tables." 
         } 
     } 
 }
@@ -51,8 +53,9 @@ Each supported sub-service is described in detail below
                                     <td>JSON example</td>
                                     <td><pre><code>
 {
-  "entity": "Observation"
+  "db": "my_db"
 }
+
 
 
                                         </code></pre></td>
@@ -77,7 +80,7 @@ Each supported sub-service is described in detail below
                                     <td><pre><code>
 {
     "type": "object",
-    "description": "The structure of the schema for the requested entity."
+    "description": "The names of the existing tables in each DB of interest."
 }
 
                                     </code></pre></td>
@@ -86,56 +89,11 @@ Each supported sub-service is described in detail below
                                     <td>JSON example</td>
                                     <td><pre><code>
 {
-    "Observation": {
-        "type": "object",
-        "properties": {
-            "senderPlatform": {
-                "type": "string",
-                "description": "Id of the sender IoT platform"
-            },
-            "conversationId": {
-                "type": "string",
-                "description": "Id of the subscription"
-            },
-            "hasResult": {
-                "type": "string",
-                "description": "Result"
-            },
-            "featureOfInterest": {
-                "type": "string",
-                "description": "Feature of interest"
-            },
-            "observedProperty": {
-                "type": "string",
-                "description": "Type of measurement"
-            },
-            "phenomenonTime": {
-                "type": "string",
-                "description": "Timestamp"
-            },
-            "resultTime": {
-                "type": "string",
-                "description": "Date and time of the measurement"
-            },
-            "madeBysensor": {
-                "type": "string",
-                "description": "Id of the sensor"
-            },
-            "hasLocation": {
-                "type": "string",
-                "description": "Id of the location"
-            },
-            "ioTDeviceId": {
-                "type": "string",
-                "description": "Id of the device that hosts the sensor"
-            },
-            "featuresOfInterest": {
-                "type": "string",
-                "description": "Features of interest"
-            }
-        }
-    }
+    "my_db": {
+		"tables": ["temp-sensors", "presence-sensors"]
+	}
 }
+
 
                                     </code></pre></td>
                                 </tr>
