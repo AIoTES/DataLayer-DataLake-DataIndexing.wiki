@@ -1,4 +1,11 @@
 # DL-Data_Indexing
+Check these links related to data-indexing service:
+Git:
+https://git.activageproject.eu/Data_Analytics/DL-data_indexing
+Wiki:
+https://git.activageproject.eu/Data_Analytics/DL-data_indexing/wiki/home
+Docker:
+https://docker-registry-activage.satrd.es/repo/tags/dl-data-indexing
 
 ## Development
 
